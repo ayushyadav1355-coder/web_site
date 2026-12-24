@@ -1,0 +1,462 @@
+@import "tailwindcss";
+
+@theme {
+  /* === Exact GR Brand Kit Palette (Butter & Olive) === */
+  --color-olive: #4a5320;
+  --color-butter: #f8e9a6;
+  --color-terracotta: #e88350;
+  --color-sage: #bbcb7c;
+  --color-apricot: #f6b95c;
+  --color-deep-olive: #2b3010;
+  --color-soft-olive: #565a36;
+  --color-line: #e2cf80;
+  --color-alert-red: #a3301b;
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+
+  /* Radii per Brand Kit p.11 */
+  --radius-field: 12px;
+  --radius-card: 24px;
+  --radius-pill: 9999px;
+
+  /* Max editorial grid per Brand Kit p.11 */
+  --container-gr: 1296px;
+}
+
+/* === Root Theme Variables (Live-switched by StudioCustomizer) === */
+:root,
+html[data-theme="olive"] {
+  --surface: #4a5320;
+  --surface-elevated: #3d451a;
+  --surface-alt: #f8e9a6;
+  --surface-card: #3b4218;
+  --surface-card-light: #f8e9a6;
+  --ink: #f8e9a6;
+  --ink-strong: #ffffff;
+  --ink-muted: #e6dfb8;
+  --ink-on-light: #2b3010;
+  --ink-on-light-muted: #565a36;
+  --accent: #e88350;
+  --accent-soft: #f6b95c;
+  --accent-ink: #2b3010;
+  --hairline: rgba(248, 233, 166, 0.22);
+  --hairline-strong: rgba(248, 233, 166, 0.45);
+  --glass-bg: rgba(43, 48, 16, 0.72);
+  --glass-border: rgba(248, 233, 166, 0.24);
+  --focus-outer: #f8e9a6;
+  --focus-inner: #2b3010;
+  --marquee-bg: #f8e9a6;
+  --marquee-ink: #2b3010;
+  --shadow-lux: 0 28px 64px -18px rgba(24, 28, 8, 0.55);
+  --shadow-card: 0 18px 40px -20px rgba(24, 28, 8, 0.45);
+  --marquee-skew: 0deg;
+  --marquee-duration: 28s;
+}
+
+html[data-theme="butter"] {
+  --surface: #f8e9a6;
+  --surface-elevated: #f2e093;
+  --surface-alt: #4a5320;
+  --surface-card: #fff7cf;
+  --surface-card-light: #4a5320;
+  --ink: #2b3010;
+  --ink-strong: #2b3010;
+  --ink-muted: #565a36;
+  --ink-on-light: #2b3010;
+  --ink-on-light-muted: #565a36;
+  --accent: #4a5320;
+  --accent-soft: #f6b95c;
+  --accent-ink: #f8e9a6;
+  --hairline: rgba(43, 48, 16, 0.16);
+  --hairline-strong: rgba(43, 48, 16, 0.34);
+  --glass-bg: rgba(248, 233, 166, 0.82);
+  --glass-border: rgba(43, 48, 16, 0.18);
+  --focus-outer: #2b3010;
+  --focus-inner: #f8e9a6;
+  --marquee-bg: #4a5320;
+  --marquee-ink: #f8e9a6;
+  --shadow-lux: 0 24px 56px -18px rgba(43, 48, 16, 0.22);
+  --shadow-card: 0 14px 32px -18px rgba(43, 48, 16, 0.18);
+}
+
+html[data-theme="terracotta"] {
+  --surface: #e88350;
+  --surface-elevated: #dc7643;
+  --surface-alt: #2b3010;
+  --surface-card: #f6b95c;
+  --surface-card-light: #f8e9a6;
+  --ink: #2b3010;
+  --ink-strong: #2b3010;
+  --ink-muted: #393d16;
+  --ink-on-light: #2b3010;
+  --ink-on-light-muted: #565a36;
+  --accent: #2b3010;
+  --accent-soft: #f8e9a6;
+  --accent-ink: #f8e9a6;
+  --hairline: rgba(43, 48, 16, 0.2);
+  --hairline-strong: rgba(43, 48, 16, 0.42);
+  --glass-bg: rgba(232, 131, 80, 0.8);
+  --glass-border: rgba(43, 48, 16, 0.24);
+  --focus-outer: #2b3010;
+  --focus-inner: #f8e9a6;
+  --marquee-bg: #2b3010;
+  --marquee-ink: #f8e9a6;
+  --shadow-lux: 0 26px 56px -18px rgba(43, 48, 16, 0.28);
+  --shadow-card: 0 14px 30px -18px rgba(43, 48, 16, 0.22);
+}
+
+/* === Base Styles === */
+html {
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  scroll-behavior: auto; /* Lenis manages smooth scroll */
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 18px;
+  }
+}
+
+html[data-lang="hi"] body {
+  line-height: 1.72;
+}
+
+html[data-lang="hi"] h1,
+html[data-lang="hi"] h2,
+html[data-lang="hi"] h3 {
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+}
+
+/* Editorial Display Typography */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Custom selection colors (high contrast) */
+::selection {
+  background-color: #f6b95c;
+  color: #2b3010;
+}
+
+/* === Brand Grid Container (1296px, 24px gap desktop / 16px phone) === */
+.gr-container {
+  width: 100%;
+  max-width: 1296px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 768px) {
+  .gr-container {
+    padding-inline: 24px;
+  }
+}
+
+/* === Glassmorphism Panels (Tula House CSS pattern) === */
+.gr-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  border: 1px solid var(--glass-border);
+}
+
+/* === Brand Kit Signature Double-Ring Keyboard Focus State (p.15) === */
+.gr-focus:focus-visible {
+  outline: 2px solid var(--focus-outer);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 2px var(--focus-inner);
+}
+
+.gr-focus-on-light:focus-visible {
+  outline: 2px solid #2b3010;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 2px #f8e9a6;
+}
+
+.gr-focus-on-dark:focus-visible {
+  outline: 2px solid #f8e9a6;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 2px #2b3010;
+}
+
+/* === Tactile Film / Paper Grain Overlay === */
+.gr-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* === Primary Pill Button Diagonal Light Sheen === */
+.gr-btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.gr-btn-sheen::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.34) 48%,
+    transparent 66%
+  );
+  transform: translateX(-125%) skewX(-16deg);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gr-btn-sheen:hover::before {
+  transform: translateX(125%) skewX(-16deg);
+}
+
+/* === Bento Spotlight Hover Card === */
+.gr-spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.gr-spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(248, 233, 166, 0.16),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+}
+
+.gr-spotlight-card:hover::after {
+  opacity: 1;
+}
+
+.gr-spotlight-light::after {
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(74, 83, 32, 0.08),
+    transparent 62%
+  );
+}
+
+/* === Infinite CSS Marquee with Lenis Velocity Skew === */
+@keyframes gr-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.gr-marquee-viewport {
+  overflow: hidden;
+  display: flex;
+  width: 100%;
+}
+
+.gr-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: gr-marquee var(--marquee-duration) linear infinite;
+  transform: skewX(var(--marquee-skew));
+  transition: transform 0.25s ease-out;
+}
+
+.gr-marquee-viewport:hover .gr-marquee-track {
+  animation-play-state: paused;
+}
+
+.gr-marquee-reverse {
+  animation-direction: reverse;
+}
+
+/* === Smooth Accordion via CSS Grid Rows === */
+.gr-accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gr-accordion-body[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.gr-accordion-inner {
+  overflow: hidden;
+}
+
+/* === Subtle Ambient Pulses & Waveform === */
+@keyframes gr-wave {
+  0%, 100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.gr-wave-bar {
+  transform-origin: center;
+  animation: gr-wave 1.15s ease-in-out infinite;
+}
+
+@keyframes gr-dot-pulse {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+.gr-dot-pulse {
+  animation: gr-dot-pulse 1.9s ease-in-out infinite;
+}
+
+@keyframes gr-twinkle {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.2);
+  }
+}
+
+.gr-star {
+  animation: gr-twinkle 3.2s ease-in-out infinite;
+}
+
+/* === Desktop Custom Cursor Hide Native Pointer === */
+@media (pointer: fine) {
+  html[data-custom-cursor="true"] body,
+  html[data-custom-cursor="true"] a,
+  html[data-custom-cursor="true"] button,
+  html[data-custom-cursor="true"] [data-cursor] {
+    cursor: none !important;
+  }
+}
+
+/* === Reduced Motion Safety === */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gr-marquee-track,
+  .gr-wave-bar,
+  .gr-dot-pulse,
+  .gr-star {
+    animation: none !important;
+  }
+}
+
+/* === Native Range Input Styled to Brand Kit === */
+input[type="range"].gr-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(43, 48, 16, 0.2);
+  outline: none;
+}
+
+input[type="range"].gr-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #4a5320;
+  border: 3px solid #f8e9a6;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(43, 48, 16, 0.28);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].gr-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].gr-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #4a5320;
+  border: 3px solid #f8e9a6;
+  cursor: pointer;
+}
+
+/* === Hide scrollbar inside horizontal containers === */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* === Print Stylesheet for Brand Kit Quotation Slip (p.33) === */
+#gr-print-quotation {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #2b3010 !important;
+    font-size: 12pt !important;
+  }
+  #gr-app-shell {
+    display: none !important;
+  }
+  #gr-print-quotation {
+    display: block !important;
+    background: #f8e9a6 !important;
+    color: #2b3010 !important;
+    padding: 32px !important;
+    border-radius: 16px !important;
+    border: 2px solid #4a5320 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
